@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pathly - Real Career Journeys</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto&display=swap');
+
+    /* Root colors */
+    :root {
+      --black: #000000;
+      --dark-gray: #121212;
+      --gold: #FFD700;
+      --gold-glow: #FFDD55;
+      --white: #FFFFFF;
+    }
+
+    /* Global Reset & Body */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* Starry background */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100vw; height: 100vh;
+      top: 0; left: 0;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.15) 1px, transparent 1px),
+                  radial-gradient(ellipse at center, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-position: 0 0, 25px 25px;
+      background-size: 50px 50px;
+      z-index: -1;
+      animation: twinkle 5s infinite alternate ease-in-out;
+    }
+    @keyframes twinkle {
+      0% {background-position: 0 0, 25px 25px;}
+      100% {background-position: 50px 50px, 75px 75px;}
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Nav Bar */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--black);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      font-family: 'Orbitron', sans-serif;
+      z-index: 999;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .logo {
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-shadow: 0 0 12px var(--gold-glow);
+      cursor: default;
+      user-select: none;
+    }
+    nav a {
+      color: var(--gold);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s;
+      position: relative;
+      user-select: none;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      bottom: -4px; left: 0;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6rem 0;
+      gap: 3rem;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .hero.visible {
+      opacity: 1;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.8rem;
+      color: var(--gold);
+      line-height: 1.1;
+      text-shadow: 0 0 12px var(--gold-glow);
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      font-size: 1.25rem;
+      color: #ddd;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 1rem 2.5rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--gold-glow);
+      transition: box-shadow 0.3s ease;
+      margin-right: 1.5rem;
+      font-size: 1.1rem;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 20px var(--gold);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      padding: 1rem 2.5rem;
+      font-weight: 700;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 1.1rem;
+    }
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .hero-image {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(255,215,0,0.2), transparent 80%);
+      border-radius: 20px;
+      height: 380px;
+      position: relative;
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+    .hero-map-card {
+      position: absolute;
+      top: 30%;
+      left: 15%;
+      background: rgba(18,18,18,0.8);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      width: 70%;
+      height: 55%;
+      color: var(--gold);
+      padding: 1rem 1.5rem;
+      font-family: 'Roboto', sans-serif;
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .hero-map-card h3 {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .hero-map-card p {
+      font-size: 0.95rem;
+      color: #eee;
+    }
+
+    /* How It Works Section */
+    section.how-it-works {
+      background-color: var(--dark-gray);
+      padding: 4rem 0;
+      border-radius: 20px;
+      margin-bottom: 6rem;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    section.how-it-works.visible {
+      opacity: 1;
+    }
+    section.how-it-works .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1 1 30%;
+      background: var(--black);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 0 15px var(--gold-glow);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .step:hover {
+      transform: scale(1.05);
+    }
+    .step-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      font-size: 1.6rem;
+    }
+    .step p {
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    /* Featured Paths Section */
+    section.featured-paths {
+      padding-bottom: 6rem;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    section.featured-paths.visible {
+      opacity: 1;
+    }
+    section.featured-paths h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.8rem;
+      text-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2rem;
+    }
+    .path-card {
+      background: var(--black);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 0 12px var(--gold-glow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .path-card:hover {
+      box-shadow: 0 0 22px var(--gold);
+    }
+    .path-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--gold);
+    }
+    .path-content {
+      padding: 1rem 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .path-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .path-desc {
+      color: #ddd;
+      font-size: 1rem;
+      flex-grow: 1;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-gray);
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,215,0,0.2);
+      user-select: none;
+    }
+
+    /* Intro Overlay */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #FFD700, #000);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      overflow: hidden;
+      color: var(--gold);
+      user-select: none;
+    }
+
+    #intro h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      color: var(--gold);
+      text-shadow:
+        0 0 15px #FFD700,
+        0 0 30px #FFD700,
+        0 0 45px #FFA500,
+        0 0 60px #FFA500,
+        0 0 75px #FF8C00;
+      animation: glowPulse 3s ease-in-out forwards;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 15px #FFD700,
+          0 0 30px #FFD700,
+          0 0 45px #FFA500,
+          0 0 60px #FFA500,
+          0 0 75px #FF8C00;
+        opacity: 1;
+      }
+      50% {
+        text-shadow:
+          0 0 30px #FFFACD,
+          0 0 45px #FFFACD,
+          0 0 60px #FFD700,
+          0 0 75px #FFD700,
+          0 0 90px #FFD700;
+        opacity: 0.85;
+      }
+    }
+
+    /* Sparkle particles */
+    .sparkle {
+      position: absolute;
+      background: radial-gradient(circle, #FFFACD 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleMove 3s linear forwards;
+      filter: drop-shadow(0 0 4px #FFD700);
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    @keyframes sparkleMove {
+      0% {
+        opacity: 0.8;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+      }
+    }
+
+    /* Star Twinkles */
+    .star-twinkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkleOpacity 3s infinite ease-in-out;
+      filter: drop-shadow(0 0 5px #FFD700);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    @keyframes twinkleOpacity {
+      0%, 100% {opacity: 0.7;}
+      50% {opacity: 0.1;}
+    }
+
+    /* Fade Out Intro */
+    #intro.fade-out {
+      animation: fadeOut 1s forwards;
+      animation-delay: 2.5s;
+    }
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Intro Overlay -->
+  <div id="intro" aria-label="Intro animation for Pathly website" role="banner" aria-live="polite">
+    <h1>PATHLY</h1>
+    <!-- Star twinkles -->
+    <div class="star-twinkle" style="top:15%; left:20%; animation-delay: 0s;"></div>
+    <div class="star-twinkle" style="top:30%; left:80%; animation-delay: 0.5s;"></div>
+    <div class="star-twinkle" style="top:50%; left:40%; animation-delay: 1s;"></div>
+    <div class="star-twinkle" style="top:70%; left:60%; animation-delay: 1.5s;"></div>
+    <div class="star-twinkle" style="top:80%; left:25%; animation-delay: 2s;"></div>
+    <!-- Sparkles -->
+    <div class="sparkle" style="width:8px; height:8px; top:85%; left:30%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="width:10px; height:10px; top:75%; left:55%; animation-delay: 0.3s;"></div>
+    <div class="sparkle" style="width:6px; height:6px; top:60%; left:35%; animation-delay: 0.6s;"></div>
+    <div class="sparkle" style="width:7px; height:7px; top:40%; left:70%; animation-delay: 1s;"></div>
+  </div>
+
+  <!-- Main content -->
+  <header role="navigation" aria-label="Main navigation">
+    <div class="logo" tabindex="0">PATHLY</div>
+    <nav>
+      <a href="#home" tabindex="0">Home</a>
+      <a href="#about" tabindex="0">About</a>
+      <a href="#contact" tabindex="0">Contact Us</a>
+      <a href="#login" tabindex="0">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="Hero section with introduction">
+      <div class="container hero-text">
+        <h1>Unlock Real Career Journeys</h1>
+        <p>Explore authentic career paths shared by real professionals. Discover, learn, and grow your future with Pathly.</p>
+        <button class="btn-primary" aria-label="Get Started">Get Started</button>
+        <button class="btn-secondary" aria-label="Browse Paths">Browse Paths</button>
+      </div>
+      <div class="container hero-image" role="img" aria-label="Illustrative map showing career paths">
+        <div class="hero-map-card" aria-live="polite" aria-atomic="true">
+          <h3>Featured Path:</h3>
+          <p>From Junior Developer to CTO in 5 years</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works container" aria-labelledby="how-title">
+      <h2 id="how-title" style="color: var(--gold); margin-bottom:2rem; font-family:'Orbitron', sans-serif;">How It Works</h2>
+      <div class="step" tabindex="0" aria-describedby="step1-desc">
+        <div class="step-icon" aria-hidden="true">🔍</div>
+        <h3>Discover</h3>
+        <p id="step1-desc">Browse diverse career stories shared by professionals from all industries.</p>
+      </div>
+      <div class="step" tabindex="0" aria-describedby="step2-desc">
+        <div class="step-icon" aria-hidden="true">📝</div>
+        <h3>Learn</h3>
+        <p id="step2-desc">Gain insights, tips, and advice directly from real-life career experiences.</p>
+      </div>
+      <div class="step" tabindex="0" aria-describedby="step3-desc">
+        <div class="step-icon" aria-hidden="true">🚀</div>
+        <h3>Grow</h3>
+        <p id="step3-desc">Use knowledge to plan and accelerate your own unique career journey.</p>
+      </div>
+    </section>
+
+    <section class="featured-paths container" aria-labelledby="featured-title">
+      <h2 id="featured-title">Featured Career Paths</h2>
+      <div class="paths-grid">
+        <article class="path-card" tabindex="0" role="article" aria-label="Path: Software Engineer">
+          <img class="path-thumb" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Software Engineer at work" />
+          <div class="path-content">
+            <h3 class="path-title">Software Engineer</h3>
+            <p class="path-desc">Follow the steps of top engineers from junior dev to tech lead.</p>
+          </div>
+        </article>
+        <article class="path-card" tabindex="0" role="article" aria-label="Path: Marketing Specialist">
+          <img class="path-thumb" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Marketing Specialist brainstorming" />
+          <div class="path-content">
+            <h3 class="path-title">Marketing Specialist</h3>
+            <p class="path-desc">Explore marketing career paths through real case studies and results.</p>
+          </div>
+        </article>
+        <article class="path-card" tabindex="0" role="article" aria-label="Path: Data Scientist">
+          <img class="path-thumb" src="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?auto=format&fit=crop&w=400&q=80" alt="Data Scientist analyzing data" />
+          <div class="path-content">
+            <h3 class="path-title">Data Scientist</h3>
+            <p class="path-desc">Learn how data pros climb the ladder with projects and skills.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main> <!-- About Section -->
+
+
+  <footer>
+    &copy; 2025 Pathly. All rights reserved under Lakshana Karthikeyan and Matangi Chander.
+  </footer>
+
+  <script>
+    // Wait for DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      const intro = document.getElementById('intro');
+      const hero = document.querySelector('.hero');
+      const howItWorks = document.querySelector('.how-it-works');
+      const featured = document.querySelector('.featured-paths');
+
+      // After 3 seconds, fade out intro
+      setTimeout(() => {
+        intro.classList.add('fade-out');
+        // After fade out animation, hide intro and show main content
+        intro.addEventListener('animationend', () => {
+          intro.style.display = 'none';
+          hero.classList.add('visible');
+          howItWorks.classList.add('visible');
+          featured.classList.add('visible');
+        });
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
+
+
